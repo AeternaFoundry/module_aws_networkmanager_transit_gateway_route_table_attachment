@@ -6,5 +6,13 @@ resource "aws_networkmanager_transit_gateway_route_table_attachment" "networkman
   routing_policy_label            = each.value.routing_policy_label
   tags                            = each.value.tags
   tags_all                        = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
